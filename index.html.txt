@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élysée Parfums | The Art of Fragrance</title>
+    <!-- Elegant Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #f4f4f4;
+            --accent-color: #c9a96e; /* Muted Gold */
+            --secondary-bg: #141414;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            padding: 25px 0;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.95);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: var(--accent-color);
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin: 0;
+            font-style: italic;
+            color: #fff;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 20px auto 40px;
+            color: #e0e0e0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        /* --- ABOUT / STORY SECTION --- */
+        .story {
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .story h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .story .subtitle {
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .story p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+            font-size: 1.05rem;
+            color: #cccccc;
+        }
+
+        /* --- COLLECTION SECTION --- */
+        .collection {
+            padding: 80px 0 120px;
+            background-color: var(--secondary-bg);
+        }
+
+        .collection-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .collection-header h2 {
+            font-size: 3rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            margin-bottom: 25px;
+            filter: brightness(0.9);
+        }
+
+        .product-card h3 {
+            font-size: 2rem;
+            margin: 0 0 5px 0;
+            color: #fff;
+        }
+
+        .product-card .notes {
+            font-style: italic;
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .product-card .description {
+            font-size: 0.95rem;
+            color: #aaa;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        /* --- NEWSLETTER --- */
+        .newsletter {
+            padding: 100px 0;
+            text-align: center;
+            border-top: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .newsletter p {
+            margin-bottom: 30px;
+            color: #aaa;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid #444;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--accent-color);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .nav-links { display: none; } /* Hide on mobile for simplicity */
+            .newsletter-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">ÉLYSÉE</div>
+            <ul class="nav-links">
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#newsletter">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The Art of Scent</h1>
+            <p>Crafted for the extraordinary. Discover fragrances that tell your story without saying a word.</p>
+            <a href="#collection" class="btn">Explore the Collection</a>
+        </div>
+    </section>
+
+    <!-- STORY / ABOUT SECTION -->
+    <section class="story" id="story">
+        <div class="container">
+            <p class="subtitle">Our Philosophy</p>
+            <h2>Memories, Captured in Glass</h2>
+            <p>At Élysée, we believe a fragrance is more than a scent—it is an invisible accessory, a memory captured in glass. Our master perfumers travel the globe to source the rarest botanicals, blending them into olfactory symphonies that evolve beautifully on your skin from the first spritz to the final, lingering dry-down.</p>
+        </div>
+    </section>
+
+    <!-- COLLECTION SECTION -->
+    <section class="collection" id="collection">
+        <div class="container">
+            <div class="collection-header">
+                <p class="subtitle" style="color: var(--accent-color); text-transform: uppercase; font-size: 12px; letter-spacing: 3px; margin-bottom: 10px;">Signature Scents</p>
+                <h2>The Collection</h2>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80" alt="Noir Orchid Perfume" class="product-img">
+                    <h3>Noir Orchid</h3>
+                    <p class="notes">Oud · Wild Orchid · Dark Vanilla</p>
+                    <p class="description">Dark, alluring, and unapologetically bold. A mysterious embrace that leaves a trail of midnight intrigue.</p>
+                    <p class="price">$185.00</p>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=600&q=80" alt="Aura Blanc Perfume" class="product-img">
+                    <h3>Aura Blanc</h3>
+                    <p class="notes">Pear · White Tea · Cedarwood</p>
+                    <p class="description">A breath of fresh air. Ethereal, clean, and effortlessly radiant—like sunlight catching on crisp linen.</p>
+                    <p class="price">$165.00</p>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80" alt="Amber Soleil Perfume" class="product-img">
+                    <h3>Amber Soleil</h3>
+                    <p class="notes">Saffron · Amber · Sandalwood</p>
+                    <p class="description">Warm, golden, and deeply comforting. A sun-drenched escape bottled for the soul.</p>
+                    <p class="price">$195.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter" id="newsletter">
+        <div class="container">
+            <h2>Join the Inner Circle</h2>
+            <p>Subscribe to receive exclusive access to limited editions, olfactory guides, and private events.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Élysée Parfums. All Rights Reserved. | Crafted with passion in Grasse, France.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
